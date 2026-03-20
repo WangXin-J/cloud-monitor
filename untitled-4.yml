@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /monitor
+
+spring:
+  application:
+    name: cloud-monitor
+  
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/cloud_monitor?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  
+  # 邮件配置
+  mail:
+    host: smtp.163.com
+    port: 465
+    username: your-email@163.com
+    password: your-password
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+          auth: true
+          starttls:
+            enable: true
+
+# 监控配置
+monitor:
+  # 数据采集间隔（秒）
+  collect-interval: 5
+  # 数据存储间隔（秒）
+  store-interval: 60
+  # 告警检查间隔（秒）
+  alert-interval: 30
+
+# 华为云配置
+huaweicloud:
+  access-key: your-access-key
+  secret-key: your-secret-key
+  region: cn-east-3
+  project-id: your-project-id
+
+# 日志配置
+logging:
+  level:
+    com.cloudmonitor: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
