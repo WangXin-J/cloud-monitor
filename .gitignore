@@ -17,3 +17,6 @@ Thumbs.db
 # 临时测试文件
 untitled-*.java
 untitled-*.yml
+# 忽略整个 logs 文件夹和所有 .log 文件
+logs/
+*.log
