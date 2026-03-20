@@ -1,0 +1,19 @@
+# Maven 编译产物
+target/
+# IDEA 配置文件
+.idea/
+*.iml
+*.iws
+*.ipr
+# 日志文件
+logs/
+*.log
+# 临时文件
+*.tmp
+*.bak
+# 系统文件
+.DS_Store
+Thumbs.db
+# 临时测试文件
+untitled-*.java
+untitled-*.yml
